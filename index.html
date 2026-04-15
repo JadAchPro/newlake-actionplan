@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Lake Sport — Plan d'action 2026-2027</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --card-hover: #222633;
+    --accent: #4f8cff;
+    --accent2: #36d399;
+    --accent3: #f59e42;
+    --accent4: #f472b6;
+    --text: #e2e4ea;
+    --muted: #8b8fa3;
+    --border: #2a2e3d;
+    --danger: #ef4444;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+  /* Nav */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(15,17,23,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  nav .inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  nav .logo { font-weight: 700; font-size: 1.1rem; color: var(--accent); letter-spacing: -.02em; }
+  nav .links { display: flex; gap: 1.5rem; }
+  nav .links a { color: var(--muted); text-decoration: none; font-size: .85rem; transition: color .2s; }
+  nav .links a:hover { color: var(--text); }
+  @media(max-width:700px){ nav .links { display: none; } }
+
+  /* Hero */
+  .hero { padding: 8rem 2rem 4rem; text-align: center; background: linear-gradient(180deg, #141726 0%, var(--bg) 100%); }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; letter-spacing: -.03em; margin-bottom: .5rem; }
+  .hero h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero .sub { color: var(--muted); font-size: 1.15rem; max-width: 600px; margin: 0 auto 2rem; }
+  .hero .badges { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  .badge { padding: .4rem 1rem; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid var(--border); background: var(--card); }
+  .badge.blue { border-color: var(--accent); color: var(--accent); }
+  .badge.green { border-color: var(--accent2); color: var(--accent2); }
+  .badge.orange { border-color: var(--accent3); color: var(--accent3); }
+  .badge.pink { border-color: var(--accent4); color: var(--accent4); }
+
+  /* Sections */
+  section { max-width: 1200px; margin: 0 auto; padding: 4rem 2rem; }
+  section h2 { font-size: 1.8rem; font-weight: 700; margin-bottom: .5rem; letter-spacing: -.02em; }
+  section .section-sub { color: var(--muted); margin-bottom: 2rem; font-size: .95rem; }
+  .divider { width: 48px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: 2rem; }
+
+  /* Cards grid */
+  .grid { display: grid; gap: 1.25rem; }
+  .grid-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; transition: background .2s, border-color .2s; }
+  .card:hover { background: var(--card-hover); border-color: #3a3f52; }
+  .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+  .card p { color: var(--muted); font-size: .88rem; }
+  .card .tag { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .2rem .6rem; border-radius: 4px; margin-bottom: .75rem; }
+  .tag-blue { background: rgba(79,140,255,.15); color: var(--accent); }
+  .tag-green { background: rgba(54,211,153,.15); color: var(--accent2); }
+  .tag-orange { background: rgba(245,158,66,.15); color: var(--accent3); }
+  .tag-pink { background: rgba(244,114,182,.15); color: var(--accent4); }
+  .tag-red { background: rgba(239,68,68,.15); color: var(--danger); }
+
+  /* Stat cards */
+  .stat { text-align: center; padding: 2rem 1rem; }
+  .stat .num { font-size: 2.4rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .stat .label { color: var(--muted); font-size: .82rem; margin-top: .25rem; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before { content: ''; position: absolute; left: 7px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 2rem; }
+  .tl-item::before { content: ''; position: absolute; left: -2rem; top: 6px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg); z-index: 1; }
+  .tl-item.done::before { background: var(--accent2); border-color: var(--accent2); }
+  .tl-item.critical::before { background: var(--danger); border-color: var(--danger); }
+  .tl-item .tl-date { font-size: .78rem; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: .04em; }
+  .tl-item .tl-title { font-weight: 700; margin: .2rem 0; }
+  .tl-item .tl-desc { color: var(--muted); font-size: .85rem; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 1.5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
+  th { background: var(--card); color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: .72rem; letter-spacing: .06em; padding: .75rem 1rem; text-align: left; position: sticky; top: 0; }
+  td { padding: .65rem 1rem; border-top: 1px solid var(--border); vertical-align: top; }
+  tr:hover td { background: rgba(79,140,255,.04); }
+
+  /* Week tabs */
+  .week-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .week-tab { padding: .5rem 1.2rem; border-radius: 8px; font-size: .85rem; font-weight: 600; cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--muted); transition: all .2s; }
+  .week-tab.active, .week-tab:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .week-content { display: none; }
+  .week-content.active { display: block; }
+
+  /* Progress bar */
+  .progress-track { height: 8px; background: var(--card); border-radius: 4px; overflow: hidden; margin: .5rem 0; }
+  .progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .5s ease; }
+
+  /* Checklist */
+  .checklist { list-style: none; }
+  .checklist li { padding: .5rem 0; border-bottom: 1px solid var(--border); font-size: .88rem; display: flex; align-items: flex-start; gap: .5rem; }
+  .checklist li::before { content: ''; flex-shrink: 0; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; margin-top: 2px; }
+
+  /* KPI table highlight */
+  .kpi-highlight { background: rgba(79,140,255,.08); font-weight: 700; }
+
+  /* Risk table */
+  .risk-row td:first-child { color: var(--accent3); font-weight: 600; }
+
+  /* Footer */
+  footer { text-align: center; padding: 3rem 2rem; color: var(--muted); font-size: .8rem; border-top: 1px solid var(--border); }
+
+  /* Cash urgency box */
+  .urgency-box { background: linear-gradient(135deg, rgba(239,68,68,.08), rgba(245,158,66,.08)); border: 1px solid rgba(239,68,68,.25); border-radius: 12px; padding: 1.5rem 2rem; margin-bottom: 2rem; }
+  .urgency-box h3 { color: var(--danger); font-size: 1.1rem; margin-bottom: .5rem; }
+
+  /* Smooth scrolling */
+  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+
+  /* Phase indicator */
+  .phase-indicator { display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .8rem; border-radius: 6px; font-size: .75rem; font-weight: 700; margin-bottom: 1rem; }
+  .phase-indicator .dot { width: 8px; height: 8px; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="inner">
+    <div class="logo">New Lake Sport</div>
+    <div class="links">
+      <a href="#overview">Vue d'ensemble</a>
+      <a href="#tresorerie">Tresorerie</a>
+      <a href="#planning">Planning</a>
+      <a href="#phases">Phases</a>
+      <a href="#jalons">Jalons</a>
+      <a href="#kpis">KPIs</a>
+      <a href="#stack">Stack IA</a>
+      <a href="#risques">Risques</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Plan d'action <span>12 mois</span></h1>
+  <p class="sub">Avril 2026 &rarr; Avril 2027 &mdash; De 0 a 5 000 &euro; net/mois en 20h/semaine</p>
+  <div class="badges">
+    <span class="badge blue">AI-First</span>
+    <span class="badge green">3-4 clients retainer</span>
+    <span class="badge orange">Sports de prestige</span>
+    <span class="badge pink">0 expo perso</span>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <div class="divider"></div>
+  <h2>Vue d'ensemble</h2>
+  <p class="section-sub">Chiffres cles et situation de depart</p>
+
+  <div class="grid grid-4">
+    <div class="card stat">
+      <div class="num">5K&euro;</div>
+      <div class="label">Objectif net/mois</div>
+    </div>
+    <div class="card stat">
+      <div class="num">20h</div>
+      <div class="label">Par semaine (cible)</div>
+    </div>
+    <div class="card stat">
+      <div class="num">150&euro;</div>
+      <div class="label">Budget mensuel</div>
+    </div>
+    <div class="card stat">
+      <div class="num">10,5h</div>
+      <div class="label">Disponible / jour</div>
+    </div>
+  </div>
+
+  <div style="height: 2rem"></div>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <span class="tag tag-blue">Actifs existants</span>
+      <h3>Ressources de depart</h3>
+      <p>2 medias en construction (SmashClub + FitnessMag) &bull; Mission Samma 10K brut &bull; Etude de cas padel &bull; Audit Triforce (100 criteres, 8 dimensions)</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-green">Value Ladder</span>
+      <h3>Offres packagées</h3>
+      <p><strong>Entry</strong> : Audit Triforce 500-800 &euro;<br><strong>Core</strong> : Retainer 1 500-2 000 &euro;/mois<br><strong>Premium</strong> : 3 000+ &euro;/mois</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-orange">Calcul cible</span>
+      <h3>6 500 &euro; brut/mois</h3>
+      <p>~22% charges auto-entrepreneur &rarr; 5K net. Scenario : 3-4 clients retainer a 1 500-2 000 &euro;/mois</p>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCE TRESORERIE -->
+<section id="tresorerie">
+  <div class="divider" style="background: var(--danger)"></div>
+  <h2>Urgence tresorerie</h2>
+  <p class="section-sub">Plan cash pour assurer 1 500 &euro; net/mois des fin mai</p>
+
+  <div class="urgency-box">
+    <h3>&#9888; Besoin : 1 500 &euro; net/mois a partir de fin mai</h3>
+    <p style="color: var(--muted); font-size: .9rem;">Juin = mois le plus tendu (pas de paiement Samma). Besoin de 1-2 quick wins ou d'un 1er client retainer.</p>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="tag tag-red">Sources immediates</span>
+      <h3>Revenus rapides</h3>
+      <ul class="checklist">
+        <li>Samma Q1 : 2 500 &euro; brut (~1 950 &euro; net) &mdash; facturer immediatement</li>
+        <li>Consulting ponctuel : session strategie 1-2h (150-300 &euro;)</li>
+        <li>Mini-audits express Triforce (300-500 &euro;)</li>
+        <li>Freelance Malt/Upwork &mdash; missions courtes sport/fitness</li>
+        <li>Audit gratuit via interviews &rarr; upsell audit payant</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag tag-orange">Projection</span>
+      <h3>Tresorerie Mai-Juillet</h3>
+      <div class="table-wrap" style="border: none; margin-top: .5rem;">
+        <table>
+          <thead><tr><th>Mois</th><th>Samma</th><th>Quick wins</th><th>Net (~78%)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Mai</strong></td><td>2 500 &euro;</td><td>0-1 000 &euro;</td><td style="color: var(--accent2)">1 950-2 730 &euro;</td></tr>
+            <tr><td><strong>Juin</strong></td><td>&mdash;</td><td>500-1 500 &euro;</td><td style="color: var(--accent3)">390-1 170 &euro;</td></tr>
+            <tr><td><strong>Juil</strong></td><td>2 500 &euro;</td><td>1 000-2 000 &euro;</td><td style="color: var(--accent2)">2 730-3 510 &euro;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANNING S1-S4 -->
+<section id="planning">
+  <div class="divider"></div>
+  <h2>Planning semaines 1-4</h2>
+  <p class="section-sub">Planning jour par jour &mdash; Du 16 avril au 9 mai 2026</p>
+
+  <div class="week-tabs">
+    <div class="week-tab active" onclick="showWeek(1)">S1 &mdash; Infra & Offre</div>
+    <div class="week-tab" onclick="showWeek(2)">S2 &mdash; Medias & Prospection</div>
+    <div class="week-tab" onclick="showWeek(3)">S3 &mdash; 1er cycle prospection</div>
+    <div class="week-tab" onclick="showWeek(4)">S4 &mdash; Cadence de croisiere</div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="week-content active" id="week-1">
+    <div class="phase-indicator" style="background: rgba(79,140,255,.12); color: var(--accent);">
+      <span class="dot" style="background: var(--accent)"></span> 16-20 avril 2026
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Jour</th><th>9h-12h30 (3,5h)</th><th>13h30-18h30 (5h)</th><th>19h30-21h30 (2h)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Mer 16</strong></td><td>Creer statut auto-entrepreneur (URSSAF) + <strong>facturer Samma Q1</strong></td><td>Domaine newlakesport.com + email pro (contact@)</td><td>CRM Notion (pipeline prospects)</td></tr>
+          <tr><td><strong>Jeu 17</strong></td><td>Value ladder : Entry / Core / Premium</td><td>Scopes offres + <strong>profil Malt</strong></td><td>Template proposition commerciale</td></tr>
+          <tr><td><strong>Ven 18</strong></td><td>Pitch New Lake (30s + email)</td><td>Site vitrine : hero + proposition valeur</td><td>Delivery Samma</td></tr>
+          <tr><td><strong>Sam 19</strong></td><td>Site : page offres + etudes de cas</td><td>Site : page contact / booking call</td><td>Relecture + mise en ligne</td></tr>
+          <tr><td><strong>Dim 20</strong></td><td>Page LinkedIn entreprise</td><td>Comptes reseaux SmashClub + FitnessMag</td><td><strong>5-10 contacts quick wins</strong> + planning S2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top: 1rem;">
+      <span class="tag tag-blue">Livrables S1</span>
+      <p>Statut juridique lance &bull; Facture Samma envoyee &bull; Domaine + email &bull; Site V1 live &bull; Offre packagee &bull; CRM Notion &bull; Profil Malt &bull; 5-10 prospects quick wins identifies</p>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-content" id="week-2">
+    <div class="phase-indicator" style="background: rgba(54,211,153,.12); color: var(--accent2);">
+      <span class="dot" style="background: var(--accent2)"></span> 21-25 avril 2026
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Jour</th><th>9h-12h30 (3,5h)</th><th>13h30-18h30 (5h)</th><th>19h30-21h30 (2h)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lun 21</strong></td><td>2 articles SEO SmashClub</td><td>2 articles SEO FitnessMag</td><td>Outil outreach email (Instantly free)</td></tr>
+          <tr><td><strong>Mar 22</strong></td><td>2 articles SmashClub</td><td>Delivery Samma</td><td>Scraper 50 prospects (fitness + padel)</td></tr>
+          <tr><td><strong>Mer 23</strong></td><td>2 articles FitnessMag</td><td>3 templates cold email</td><td>Tester sur 10 prospects</td></tr>
+          <tr><td><strong>Jeu 24</strong></td><td>2 articles SmashClub</td><td>10 cibles interviews</td><td>5 demandes d'interview</td></tr>
+          <tr><td><strong>Ven 25</strong></td><td>2 articles FitnessMag</td><td>Delivery Samma</td><td>Review KPIs + planning S3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top: 1rem;">
+      <span class="tag tag-green">Livrables S2</span>
+      <p>12 articles publies &bull; Outreach email configure &bull; 50 prospects identifies &bull; 10 cold emails envoyes &bull; 5 demandes interviews</p>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-content" id="week-3">
+    <div class="phase-indicator" style="background: rgba(245,158,66,.12); color: var(--accent3);">
+      <span class="dot" style="background: var(--accent3)"></span> 28 avril - 2 mai 2026
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Jour</th><th>9h-12h30 (3,5h)</th><th>13h30-18h30 (5h)</th><th>19h30-21h30 (2h)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lun 28</strong></td><td>Cold email : 10 prospects</td><td>2 articles</td><td>Follow-up emails S2</td></tr>
+          <tr><td><strong>Mar 29</strong></td><td>Cold email : 10 prospects</td><td>Delivery Samma</td><td>Scraper 50 nouveaux prospects</td></tr>
+          <tr><td><strong>Mer 30</strong></td><td>2 articles</td><td>1ere interview (ou cold email 10)</td><td>Documenter process interview</td></tr>
+          <tr><td><strong>Jeu 1</strong></td><td>Cold email : 10 prospects</td><td>2 articles</td><td>Follow-up interviews + emails</td></tr>
+          <tr><td><strong>Ven 2</strong></td><td>2 articles</td><td>Delivery Samma</td><td>Review KPIs + planning S4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top: 1rem;">
+      <span class="tag tag-orange">Livrables S3</span>
+      <p>30-40 prospects contactes &bull; 20 articles total &bull; 1ere interview planifiee/realisee &bull; Process interview documente</p>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-content" id="week-4">
+    <div class="phase-indicator" style="background: rgba(244,114,182,.12); color: var(--accent4);">
+      <span class="dot" style="background: var(--accent4)"></span> 5-9 mai 2026
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Jour</th><th>9h-12h30 (3,5h)</th><th>13h30-18h30 (5h)</th><th>19h30-21h30 (2h)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Lun 5</strong></td><td>Cold email 10 + follow-up</td><td>2 articles</td><td>Veille sectorielle</td></tr>
+          <tr><td><strong>Mar 6</strong></td><td>2 articles</td><td>Delivery Samma</td><td>1ere proposition si lead chaud</td></tr>
+          <tr><td><strong>Mer 7</strong></td><td>Cold email : 10 prospects</td><td>Interview ou cold email</td><td>Etude de cas Samma V1</td></tr>
+          <tr><td><strong>Jeu 8</strong></td><td>2 articles</td><td>Cold email 10 + follow-up global</td><td>Optimiser templates email</td></tr>
+          <tr><td><strong>Ven 9</strong></td><td>2 articles</td><td>Review complete mois 1</td><td>Planning mois 2 detaille</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card" style="margin-top: 1rem;">
+      <span class="tag tag-pink">Livrables S4</span>
+      <p>60+ prospects contactes &bull; 28+ articles publies &bull; 1-2 interviews &bull; 1er call decouverte potentiel &bull; Process rode</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHASES M2-M12 -->
+<section id="phases">
+  <div class="divider"></div>
+  <h2>Phases mensuelles</h2>
+  <p class="section-sub">De l'acceleration au scale &mdash; Mai 2026 a Mars 2027</p>
+
+  <div class="grid grid-2">
+    <!-- M2 -->
+    <div class="card">
+      <span class="tag tag-blue">Mois 2 &mdash; Mai 2026</span>
+      <h3>Acceleration</h3>
+      <div style="margin: .75rem 0;">
+        <div style="display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted);"><span>Progression</span><span>~160 prospects cumul</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width: 20%"></div></div>
+      </div>
+      <ul class="checklist">
+        <li>100 prospects contactes (cumul ~160)</li>
+        <li>40 articles publies (cumul ~68)</li>
+        <li>3-5 interviews realisees</li>
+        <li>2-5 calls decouverte</li>
+        <li>1er Audit Triforce livre</li>
+        <li>Automatiser production articles (agents IA)</li>
+        <li>Lead magnet sur les medias</li>
+      </ul>
+    </div>
+
+    <!-- M3 -->
+    <div class="card">
+      <span class="tag tag-green">Mois 3 &mdash; Juin 2026</span>
+      <h3>Premiers revenus</h3>
+      <div style="margin: .75rem 0;">
+        <div style="display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted);"><span>CA cible</span><span>500-2 000 &euro;</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width: 35%"></div></div>
+      </div>
+      <ul class="checklist">
+        <li><strong>1er client retainer signe</strong> (jalon critique)</li>
+        <li>100 articles publies (cumul)</li>
+        <li>6-8 interviews (cumul)</li>
+        <li>5+ proposals envoyees</li>
+        <li>Process closing rode : call &rarr; Audit &rarr; retainer</li>
+        <li>Template onboarding client pret</li>
+      </ul>
+    </div>
+
+    <!-- M4-5 -->
+    <div class="card">
+      <span class="tag tag-orange">Mois 4-5 &mdash; Juil-Aout 2026</span>
+      <h3>Consolidation</h3>
+      <div style="margin: .75rem 0;">
+        <div style="display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted);"><span>CA cible</span><span>1 500-3 000 &euro;/mois</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width: 55%"></div></div>
+      </div>
+      <ul class="checklist">
+        <li>2 clients retainer actifs</li>
+        <li>150+ articles, 10+ interviews</li>
+        <li>Delivery excellence (resultats mesurables)</li>
+        <li>Livrables mensuels standardises</li>
+        <li>Reporting client automatise (agents IA)</li>
+        <li>Temoignage Samma + 1er client</li>
+      </ul>
+    </div>
+
+    <!-- M6-8 -->
+    <div class="card">
+      <span class="tag tag-pink">Mois 6-8 &mdash; Sept-Nov 2026</span>
+      <h3>Scale</h3>
+      <div style="margin: .75rem 0;">
+        <div style="display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted);"><span>CA cible</span><span>3 000-4 000 &euro;/mois</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width: 75%"></div></div>
+      </div>
+      <ul class="checklist">
+        <li>3-4 clients retainer actifs</li>
+        <li>SEO = trafic organique significatif</li>
+        <li>Temps/client : 15h &rarr; 8-10h/mois</li>
+        <li>Newsletter SmashClub / FitnessMag</li>
+        <li>Partenariats (logiciels, federations, events)</li>
+        <li>Preparer 3eme media (sports prestige)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- M9-12 -->
+  <div style="margin-top: 1.5rem;">
+    <div class="card" style="border-color: var(--accent); background: linear-gradient(135deg, rgba(79,140,255,.06), rgba(54,211,153,.06));">
+      <span class="tag tag-blue">Mois 9-12 &mdash; Dec 2026 - Mars 2027</span>
+      <h3 style="font-size: 1.2rem;">Objectif final : 5K&euro; net / 20h par semaine</h3>
+      <div style="margin: .75rem 0;">
+        <div style="display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted);"><span>CA cible</span><span>5 000 &euro; net/mois</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width: 100%"></div></div>
+      </div>
+      <div class="grid grid-3" style="margin-top: 1rem;">
+        <div><strong>4-5 clients</strong><br><span style="color: var(--muted); font-size: .85rem;">Retainer actifs</span></div>
+        <div><strong>50h &rarr; 20h</strong><br><span style="color: var(--muted); font-size: .85rem;">Reduction heures</span></div>
+        <div><strong>Focus CEO</strong><br><span style="color: var(--muted); font-size: .85rem;">Prospection, relation, strategie</span></div>
+      </div>
+      <ul class="checklist" style="margin-top: 1rem;">
+        <li>Automatiser/deleguer taches chronophages</li>
+        <li>Freelance si necessaire (contenu, design)</li>
+        <li>Documenter tous les process (wiki &rarr; revente)</li>
+        <li>Explorer offres productisees (formations, templates, SaaS)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- JALONS -->
+<section id="jalons">
+  <div class="divider"></div>
+  <h2>Jalons cles</h2>
+  <p class="section-sub">Les etapes critiques du plan</p>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <span class="tl-date">20 avril 2026</span>
+      <div class="tl-title">Statut juridique + domaine + email</div>
+      <div class="tl-desc">URSSAF soumis, domaine live</div>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">25 avril 2026</span>
+      <div class="tl-title">Site New Lake V1 en ligne + 12 articles publies</div>
+      <div class="tl-desc">URL live, offres visibles, SmashClub + FitnessMag</div>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">9 mai 2026</span>
+      <div class="tl-title">28+ articles, 60+ prospects contactes</div>
+      <div class="tl-desc">Cadence installee</div>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">31 mai 2026</span>
+      <div class="tl-title">1ere interview + 1er Audit Triforce livre</div>
+      <div class="tl-desc">Pipeline actif</div>
+    </div>
+    <div class="tl-item critical">
+      <span class="tl-date" style="color: var(--danger)">30 juin 2026</span>
+      <div class="tl-title" style="font-size: 1.1rem;">1er client retainer signe</div>
+      <div class="tl-desc">Contrat + paiement &mdash; Jalon critique</div>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">31 aout 2026</span>
+      <div class="tl-title">2 clients + 2K&euro;/mois</div>
+      <div class="tl-desc">Delivery en cours</div>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">31 octobre 2026</span>
+      <div class="tl-title">3 clients + 3 500&euro;/mois</div>
+      <div class="tl-desc">Process rode</div>
+    </div>
+    <div class="tl-item">
+      <span class="tl-date">31 decembre 2026</span>
+      <div class="tl-title">4 clients + 4K&euro;/mois</div>
+      <div class="tl-desc">Debut reduction heures</div>
+    </div>
+    <div class="tl-item critical">
+      <span class="tl-date" style="color: var(--accent2)">15 avril 2027</span>
+      <div class="tl-title" style="font-size: 1.1rem; color: var(--accent2);">5K&euro; net/mois, 20h/semaine</div>
+      <div class="tl-desc">OBJECTIF ATTEINT</div>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section id="kpis">
+  <div class="divider"></div>
+  <h2>KPIs de pilotage</h2>
+  <p class="section-sub">Revue hebdomadaire &mdash; vendredi soir</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>KPI</th><th>M1</th><th>M2</th><th>M3</th><th>M4-5</th><th>M6-8</th><th>M9-12</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Prospects contactes/sem</strong></td><td>10&rarr;30</td><td>25</td><td>25</td><td>25</td><td>20</td><td>15</td></tr>
+        <tr><td><strong>Calls decouverte/sem</strong></td><td>0</td><td>1-2</td><td>2-3</td><td>3-4</td><td>2-3</td><td>1-2</td></tr>
+        <tr><td><strong>Proposals envoyees/mois</strong></td><td>0</td><td>1</td><td>2-3</td><td>2-3</td><td>2-3</td><td>1-2</td></tr>
+        <tr><td><strong>Clients actifs</strong></td><td>0</td><td>0</td><td>1</td><td>2</td><td>3-4</td><td>4-5</td></tr>
+        <tr class="kpi-highlight" style="background: rgba(79,140,255,.06)"><td><strong>CA mensuel</strong></td><td>0 &euro;</td><td>0 &euro;</td><td>500-2K &euro;</td><td>1,5-3K &euro;</td><td>3-4K &euro;</td><td style="color: var(--accent2)"><strong>5K &euro;</strong></td></tr>
+        <tr><td><strong>Articles publies/sem</strong></td><td>8-12</td><td>8</td><td>6</td><td>4</td><td>3</td><td>2</td></tr>
+        <tr><td><strong>Interviews/mois</strong></td><td>1</td><td>2-3</td><td>3-4</td><td>3-4</td><td>3-4</td><td>2-3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- STACK IA -->
+<section id="stack">
+  <div class="divider"></div>
+  <h2>Stack IA</h2>
+  <p class="section-sub">Automatisations des le jour 1</p>
+
+  <div class="grid grid-3">
+    <div class="card">
+      <span class="tag tag-blue">S1</span>
+      <h3>Articles SEO</h3>
+      <p>Pipeline article : recherche &rarr; outline &rarr; brief &rarr; redaction &rarr; review SEO</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-green">S2</span>
+      <h3>Scraping prospects</h3>
+      <p>LinkedIn Sales Nav free, Google Maps, annuaires fitness/padel</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-green">S2</span>
+      <h3>Cold email sequences</h3>
+      <p>Instantly/Lemlist free tier + templates IA</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-green">S2</span>
+      <h3>Scan news</h3>
+      <p>Skill scan-news existant &mdash; detection opportunites interviews</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-green">S2</span>
+      <h3>Content calendar</h3>
+      <p>Agent planification editoriale</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-orange">M3</span>
+      <h3>Reporting client</h3>
+      <p>Agent : agrege analytics, genere rapport mensuel</p>
+    </div>
+    <div class="card">
+      <span class="tag tag-orange">M3</span>
+      <h3>SEO monitoring</h3>
+      <p>Agent suivi positions SEO</p>
+    </div>
+  </div>
+</section>
+
+<!-- RISQUES -->
+<section id="risques">
+  <div class="divider"></div>
+  <h2>Risques & mitigations</h2>
+  <p class="section-sub">Anticiper pour securiser l'execution</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Risque</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr class="risk-row"><td>Pas assez de prospects qualifies</td><td>Diversifier : cold email, interviews, SEO inbound, referrals, events</td></tr>
+        <tr class="risk-row"><td>Pas d'expo perso = moins de trust</td><td>Les medias creent l'autorite. Site + etudes de cas compensent</td></tr>
+        <tr class="risk-row"><td>Cycle de vente trop long</td><td>Audit Triforce raccourcit (valeur tangible immediate)</td></tr>
+        <tr class="risk-row"><td>Delivery trop chronophage</td><td>AI-first + process standardises des le depart</td></tr>
+        <tr class="risk-row"><td>Churn client</td><td>Resultats mesurables + reporting regulier + relation forte</td></tr>
+        <tr class="risk-row"><td>Revenus 0 pendant 2-3 mois</td><td>Samma (10K brut) couvre la periode</td></tr>
+        <tr class="risk-row"><td>Statut juridique = delai</td><td>Lancer des S1, facturer des validation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PLANNING HEBDO M2 -->
+<section>
+  <div class="divider"></div>
+  <h2>Planning hebdo type (M2+)</h2>
+  <p class="section-sub">Routine de croisiere a partir de mai 2026</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bloc</th><th>Lundi</th><th>Mardi</th><th>Mercredi</th><th>Jeudi</th><th>Vendredi</th></tr></thead>
+      <tbody>
+        <tr><td><strong>9h-12h30</strong></td><td>Cold email (10) + follow-up</td><td>Articles (2)</td><td>Cold email (10)</td><td>Articles (2)</td><td>Articles (2)</td></tr>
+        <tr><td><strong>13h30-18h30</strong></td><td>Articles (2) + quick wins</td><td>Delivery Samma + interview</td><td>Delivery + quick wins</td><td>Cold email (10) + calls</td><td>Review KPI + planning</td></tr>
+        <tr><td><strong>19h30-21h30</strong></td><td>Scraping prospects</td><td>Veille sectorielle</td><td>Interview / call</td><td>Optimisation outreach</td><td>Deep work / formation</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid grid-2" style="margin-top: 1rem;">
+    <div class="card" style="border-left: 3px solid var(--accent2);">
+      <h3>Jours avec voiture</h3>
+      <p>Meetings physiques : prospects Geneve/Annecy, Samma</p>
+    </div>
+    <div class="card" style="border-left: 3px solid var(--accent);">
+      <h3>Jours sans voiture</h3>
+      <p>Deep work : articles, prospection email, automatisations IA</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>New Lake Sport &mdash; Plan d'action avril 2026 &rarr; avril 2027</p>
+  <p style="margin-top: .5rem; font-size: .75rem;">Document interne &bull; Mis a jour le 15 avril 2026</p>
+</footer>
+
+<script>
+function showWeek(n) {
+  document.querySelectorAll('.week-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.week-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('week-' + n).classList.add('active');
+  document.querySelectorAll('.week-tab')[n - 1].classList.add('active');
+}
+</script>
+</body>
+</html>
